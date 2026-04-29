@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ботаника — билеты к зачёту</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+    color: #1b3a1b;
+    line-height: 1.55;
+    padding: 20px;
+  }
+  header {
+    text-align: center;
+    padding: 30px 20px;
+    background: #2e7d32;
+    color: white;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 28px; margin-bottom: 6px; }
+  header p { opacity: 0.92; font-size: 15px; }
+  .page-switch {
+    display: inline-flex;
+    margin-top: 14px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .page-switch a, .page-switch span {
+    padding: 8px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .page-switch a:hover { background: rgba(255,255,255,0.2); }
+  .page-switch-active { background: white; color: #2e7d32 !important; }
+
+  .layout { display: grid; grid-template-columns: 260px 1fr; gap: 20px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) {
+    body { padding: 10px; }
+    .layout { grid-template-columns: 1fr; gap: 12px; }
+    header { padding: 20px 14px; margin-bottom: 14px; }
+    header h1 { font-size: 22px; }
+    header p { font-size: 13px; }
+    .sidebar {
+      position: relative; top: 0;
+      max-height: none;
+      padding: 10px 14px;
+    }
+    .sidebar summary {
+      font-size: 14px; font-weight: 700; color: #2e7d32;
+      padding: 6px 0; list-style: revert;
+    }
+    .sidebar .nav-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 8px; }
+    .sidebar a { font-size: 12px; padding: 5px 8px; }
+    .card { padding: 16px 14px; }
+    .card h2 { font-size: 16px; }
+    .ticket-num { width: 26px; height: 26px; font-size: 12px; }
+    .formula { font-size: 18px; gap: 6px; }
+    .f-part { padding: 4px 10px; }
+    .mindmap { grid-template-columns: 1fr; gap: 8px; }
+    .glossary { padding: 16px 14px; }
+    .gloss-grid { grid-template-columns: 1fr; }
+    .notation-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Sidebar nav */
+  .sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+  .sidebar h3 { font-size: 14px; color: #2e7d32; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin: 2px 0;
+    color: #1b3a1b;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+  .sidebar a:hover { background: #c8e6c9; }
+  .sidebar .glossary-link {
+    background: #fff3e0;
+    color: #bf360c;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+
+  /* Cards */
+  .cards { display: flex; flex-direction: column; gap: 18px; }
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px 26px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    border-left: 5px solid #66bb6a;
+  }
+  .card h2 {
+    color: #1b5e20;
+    font-size: 19px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .ticket-num {
+    background: #2e7d32;
+    color: white;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .summary {
+    background: #fff8e1;
+    border-left: 3px solid #ffb300;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #5d4037;
+  }
+  .summary::before { content: "💡 Главное: "; font-weight: 700; color: #e65100; }
+
+  /* Mind map style */
+  .mindmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .branch {
+    background: #f1f8e9;
+    border: 1px solid #c5e1a5;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .branch .b-title {
+    font-weight: 700;
+    color: #33691e;
+    margin-bottom: 4px;
+    display: block;
+    font-size: 13px;
+  }
+  .branch ul { padding-left: 16px; margin-top: 4px; }
+  .branch li { margin: 2px 0; }
+
+  .extra {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #e3f2fd;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #0d47a1;
+  }
+  .extra::before { content: "📖 Простыми словами: "; font-weight: 700; }
+
+  /* Glossary */
+  .glossary {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    border-left: 5px solid #ff9800;
+  }
+  .glossary h2 { color: #e65100; margin-bottom: 14px; }
+  .gloss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .gloss-item {
+    background: #fff8e1;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .gloss-item b { color: #bf360c; }
+
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: #2e7d32; font-size: 13px; font-weight: 600; padding: 4px 0; }
+  summary:hover { color: #1b5e20; }
+
+  /* Flower formulas */
+  .formula-block {
+    background: linear-gradient(135deg, #f3e5f5 0%, #ede7f6 100%);
+    border: 2px solid #9575cd;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .formula-label {
+    font-size: 12px;
+    color: #4527a0;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .formula {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .f-part {
+    background: white;
+    border-radius: 8px;
+    padding: 6px 14px;
+    border: 2px solid #b39ddb;
+    color: #311b92;
+    line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .f-ch { background: #ffebee; border-color: #ef5350; color: #b71c1c; }
+  .f-l  { background: #fff3e0; border-color: #ffa726; color: #e65100; }
+  .f-t  { background: #fffde7; border-color: #fdd835; color: #f57f17; }
+  .f-p  { background: #e8f5e9; border-color: #66bb6a; color: #1b5e20; }
+  .f-o  { background: #f3e5f5; border-color: #ab47bc; color: #4a148c; }
+  .f-symbol { color: #555; font-size: 20px; padding: 0 2px; font-weight: 400; }
+
+  .formula-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 12px;
+    color: #4527a0;
+    border-top: 1px dashed #b39ddb;
+    padding-top: 10px;
+    margin-top: 6px;
+  }
+  .formula-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Intro card with notation guide */
+  .intro-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    border-left: 5px solid #9575cd;
+  }
+  .intro-card h2 { color: #4527a0; font-size: 18px; margin-bottom: 10px; }
+  .notation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .notation-item {
+    background: #f3e5f5;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #311b92;
+  }
+  .notation-item b { font-family: Georgia, serif; font-size: 16px; color: #4a148c; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 Ботаника — билеты к зачёту</h1>
+  <nav class="page-switch">
+    <span class="page-switch-active">📖 Теория</span>
+    <a href="flashcards.html">🎴 Карточки →</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <details open>
+    <summary><h3 style="display:inline">Билеты</h3></summary>
+    <div class="nav-links">
+    <a href="#b1">1. Системы покрытосеменных</a>
+    <a href="#b2">2. Грибы Fungi</a>
+    <a href="#b3">3. Бобовые</a>
+    <a href="#b4">4. Папоротниковидные</a>
+    <a href="#b5">5. Лишайники</a>
+    <a href="#b6">6. Хвощевидные</a>
+    <a href="#b7">7. Капустные</a>
+    <a href="#b8">8. Цианобактерии</a>
+    <a href="#b9">9. Понятие о виде</a>
+    <a href="#b10">10. Осоковые и Лилейные</a>
+    <a href="#b11">11. Лютиковые</a>
+    <a href="#b12">12. Сельдерейные и Пасленовые</a>
+    <a href="#b13">13. Астровые</a>
+    <a href="#b14">14. Розовые</a>
+    <a href="#b15">15. Голосеменные</a>
+    <a href="#b16">16. Покрытосеменные</a>
+    <a href="#b17">17. Зелёные водоросли</a>
+    <a href="#b18">18. Моховидные</a>
+    <a href="#b19">19. Плауновидные</a>
+    <a href="#b20">20. Водоросли (общее)</a>
+    <a href="#b21">21. Мятликовые (злаки)</a>
+    <a href="#b22">22. Однодольные/двудольные</a>
+    <a href="flashcards.html" class="glossary-link" style="background:#e1f5fe; color:#01579b;">🎴 Карточки самопроверки →</a>
+    <a href="#glossary" class="glossary-link">📖 Глоссарий терминов</a>
+    </div>
+    </details>
+  </nav>
+
+  <main class="cards">
+
+    <!-- Intro: формулы цветка -->
+    <div class="intro-card">
+      <h2>🌸 Как читать формулы цветка</h2>
+      <p style="font-size: 13px; color: #555;">Формула цветка — это краткая запись его строения. Каждая буква — часть цветка, цифра — сколько штук, скобки — что элементы срослись, плюс — что они в нескольких кругах, ∞ — много.</p>
+
+      <div class="formula-block" style="margin-top: 14px;">
+        <div class="formula-label">📌 Пример (роза)</div>
+        <div class="formula">
+          <span class="f-part f-ch">Ч5</span>
+          <span class="f-part f-l">Л5</span>
+          <span class="f-part f-t">Т∞</span>
+          <span class="f-part f-p">П∞</span>
+        </div>
+        <div class="formula-legend">
+          <span><span class="legend-dot" style="background:#ef5350"></span><b>Ч</b> — чашелистики (зелёные)</span>
+          <span><span class="legend-dot" style="background:#ffa726"></span><b>Л</b> — лепестки</span>
+          <span><span class="legend-dot" style="background:#fdd835"></span><b>Т</b> — тычинки (мужские)</span>
+          <span><span class="legend-dot" style="background:#66bb6a"></span><b>П</b> — пестики (женские)</span>
+          <span><span class="legend-dot" style="background:#ab47bc"></span><b>О</b> — простой околоцветник</span>
+        </div>
+      </div>
+
+      <div class="notation-grid">
+        <div class="notation-item"><b>Ч5</b> — 5 чашелистиков</div>
+        <div class="notation-item"><b>Л(5)</b> — 5 сросшихся лепестков</div>
+        <div class="notation-item"><b>Т5+5</b> — 10 тычинок в двух кругах по 5</div>
+        <div class="notation-item"><b>Т∞</b> — тычинок много (число не фиксировано)</div>
+        <div class="notation-item"><b>П1</b> — 1 пестик</div>
+        <div class="notation-item"><b>П(2)</b> — пестик из 2 сросшихся плодолистиков</div>
+        <div class="notation-item"><b>Ч0</b> — чашечки нет</div>
+        <div class="notation-item"><b>О3+3</b> — простой околоцветник, 6 листочков в 2 круга</div>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <div class="card" id="b1">
+      <h2><span class="ticket-num">1</span>Современные системы покрытосеменных. Критерии Тахтаджяна</h2>
+      <div class="summary">Покрытосеменные классифицируют по системе А.Л. Тахтаджяна. Признаки делят на <b>примитивные</b> (как у предков — магнолий) и <b>продвинутые</b> (эволюционно молодые).</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Примитивные признаки</span>
+          <ul>
+            <li>Дерево (не трава)</li>
+            <li>Цветки одиночные, крупные</li>
+            <li>Много тычинок и пестиков</li>
+            <li>Околоцветник простой, спиральное расположение</li>
+            <li>Опыление жуками</li>
+            <li>Семена с эндоспермом</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Продвинутые признаки</span>
+          <ul>
+            <li>Травы</li>
+            <li>Соцветия из мелких цветков</li>
+            <li>Тычинок и пестиков мало, число фиксировано</li>
+            <li>Двойной околоцветник, круговое расположение</li>
+            <li>Опыление ветром или специализированными насекомыми</li>
+            <li>Семена без эндосперма</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Помогает строить родословное дерево растений</li>
+            <li>Магнолиевые — самые «древние» цветковые</li>
+            <li>Сложноцветные (астровые) — самые «молодые»</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Тахтаджян — советский ботаник, его система основана на «чем больше отличий от древних магнолиевых, тем продвинутее».</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card" id="b2">
+      <h2><span class="ticket-num">2</span>Царство Грибы (Fungi)</h2>
+      <div class="summary">Грибы — отдельное царство, не растения и не животные. <b>Гетеротрофы</b> (не фотосинтезируют), питаются всасыванием. Тело — мицелий из гиф.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение</span>
+          <ul>
+            <li>Мицелий (грибница) — нити-гифы</li>
+            <li>Клеточная стенка из хитина (как у насекомых!)</li>
+            <li>Запасное вещество — гликоген</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Питание</span>
+          <ul>
+            <li>Сапротрофы — на мёртвой органике</li>
+            <li>Паразиты — на живых организмах</li>
+            <li>Симбионты — микориза с корнями деревьев</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Размножение</span>
+          <ul>
+            <li>Вегетативное (кусочками мицелия)</li>
+            <li>Бесполое (споры)</li>
+            <li>Половое</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Классы</span>
+          <ul>
+            <li>Зигомицеты (мукор)</li>
+            <li>Аскомицеты — сумчатые (дрожжи, сморчки, пеницилл)</li>
+            <li>Базидиомицеты — шляпочные (белый, мухомор, трутовик)</li>
+            <li>Дейтеромицеты — несовершенные</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Разлагают органику (санитары леса)</li>
+            <li>Пища, антибиотики (пенициллин)</li>
+            <li>Болезни растений и человека</li>
+            <li>Брожение (хлеб, вино, пиво)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Микориза — «грибокорень», когда гриб живёт в симбиозе с деревом: гриб даёт воду и минералы, дерево — сахара.</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card" id="b3">
+      <h2><span class="ticket-num">3</span>Семейство Бобовые (Fabaceae)</h2>
+      <div class="summary">Двудольные. Цветок «мотылькового» типа, плод — <b>боб</b>. На корнях — клубеньки с азотфиксирующими бактериями (обогащают почву азотом).</div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Формула цветка (мотыльковый)</div>
+        <div class="formula">
+          <span class="f-part f-ch">Ч(5)</span>
+          <span class="f-part f-l">Л1+2+(2)</span>
+          <span class="f-part f-t">Т(9)+1</span>
+          <span class="f-part f-p">П1</span>
+        </div>
+        <div class="formula-legend">
+          <span>Чашечка из 5 сросшихся листочков</span>
+          <span>Лепестки: 1 парус + 2 весла + 2 сросшиеся в лодочку</span>
+          <span>Тычинок 10: 9 сросшихся + 1 свободная</span>
+          <span>Пестик 1</span>
+        </div>
+      </div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Положение</span>
+          <ul>
+            <li>Класс двудольные</li>
+            <li>Порядок Бобовоцветные (Fabales)</li>
+            <li>Близки к розовым</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Цветок и плод</span>
+          <ul>
+            <li>5 лепестков: парус, 2 весла, 2 сросшиеся в лодочку</li>
+            <li>Плод — боб (раскрывается двумя створками)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Горох, фасоль, соя, чечевица</li>
+            <li>Клевер, люцерна, вика</li>
+            <li>Акация, робиния</li>
+            <li>Люпин, донник</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Пища (белок!)</li>
+            <li>Корм скоту</li>
+            <li>Зелёное удобрение (сидераты)</li>
+            <li>Лекарственные (солодка)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Клубеньковые бактерии (ризобии) живут на корнях бобовых и берут азот из воздуха — поэтому бобы выращивают для восстановления почвы.</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card" id="b4">
+      <h2><span class="ticket-num">4</span>Отдел Папоротниковидные (Polypodiophyta)</h2>
+      <div class="summary">Высшие споровые. Преобладает <b>спорофит</b> (то, что мы видим — листья-вайи). Размножаются спорами на нижней стороне листа. Нужна вода для оплодотворения.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение спорофита</span>
+          <ul>
+            <li>Корневище (подземный стебель)</li>
+            <li>Придаточные корни</li>
+            <li>Листья-вайи (растут улиткой)</li>
+            <li>Сорусы — кучки спорангиев на нижней стороне листа</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Цикл развития</span>
+          <ul>
+            <li>Спорофит (2n) → споры (n)</li>
+            <li>Спора → заросток (гаметофит, маленькая пластинка)</li>
+            <li>На заростке антеридии и архегонии</li>
+            <li>Сперматозоид плывёт к яйцеклетке (нужна вода!)</li>
+            <li>Зигота → новый спорофит</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Классификация</span>
+          <ul>
+            <li>Многоножковые (щитовник, орляк)</li>
+            <li>Сальвиниевые (водные)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Щитовник мужской</li>
+            <li>Орляк обыкновенный</li>
+            <li>Страусник</li>
+            <li>Сальвиния плавающая</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Образовали каменный уголь (вместе с хвощами и плаунами)</li>
+            <li>Декоративные</li>
+            <li>Лекарственные (щитовник от глистов)</li>
+            <li>Молодые побеги (орляк) — пища</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">«Цветка папоротника» не бывает — это миф. Они размножаются спорами, а не семенами.</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card" id="b5">
+      <h2><span class="ticket-num">5</span>Лишайники (Lichenes)</h2>
+      <div class="summary"><b>Симбиоз</b> гриба и водоросли (или цианобактерии). Гриб даёт воду/защиту, водоросль — сахара через фотосинтез. Растут везде, даже на камнях. Очень медленные. Индикаторы чистоты воздуха.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение тела (слоевище)</span>
+          <ul>
+            <li>Накипные — корка на камне</li>
+            <li>Листоватые — пластинки (пармелия)</li>
+            <li>Кустистые — кустики (ягель, бородач)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Питание</span>
+          <ul>
+            <li>Гриб — гетеротроф, поглощает воду и минералы</li>
+            <li>Водоросль — автотроф, фотосинтез</li>
+            <li>Вместе = симбиоз</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Размножение</span>
+          <ul>
+            <li>Кусочками слоевища</li>
+            <li>Соредии (клетки водоросли + гифы)</li>
+            <li>Изидии (выросты)</li>
+            <li>Гриб может — спорами</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Ксантория (стенная)</li>
+            <li>Пармелия</li>
+            <li>Кладония (ягель — корм оленям)</li>
+            <li>Цетрария (исландский мох)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Пионеры зарастания (готовят почву)</li>
+            <li>Индикаторы чистого воздуха</li>
+            <li>Корм северным оленям</li>
+            <li>Краски, лекарства, духи</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Симбиоз — взаимовыгодное сожительство двух организмов. Если в городе нет лишайников на деревьях — воздух грязный.</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card" id="b6">
+      <h2><span class="ticket-num">6</span>Отдел Хвощевидные (Equisetophyta)</h2>
+      <div class="summary">Высшие споровые. Стебель членистый, с кремнезёмом (жёсткий). Листья — мелкие чешуйки в мутовках. Споры в спороносных колосках.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение</span>
+          <ul>
+            <li>Корневище подземное</li>
+            <li>Стебель с узлами и междоузлиями (как бамбук)</li>
+            <li>Боковые веточки в мутовках</li>
+            <li>Листья — чешуйки</li>
+            <li>Стебли пропитаны кремнезёмом</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Цикл развития</span>
+          <ul>
+            <li>Преобладает спорофит</li>
+            <li>Споры в спороносных колосках (стробилах)</li>
+            <li>Спора → заросток (гаметофит)</li>
+            <li>Заростки раздельнополые</li>
+            <li>Оплодотворение в воде</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Хвощ полевой (сорняк)</li>
+            <li>Хвощ луговой</li>
+            <li>Хвощ лесной</li>
+            <li>Хвощ болотный (ядовит для скота)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Индикатор кислых почв (хвощ полевой)</li>
+            <li>Сорняк</li>
+            <li>Лекарственное (мочегонное)</li>
+            <li>Древние хвощи — каменный уголь</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Хвощ полевой имеет два побега: весной — бурый со спорами, летом — зелёный фотосинтезирующий. На полях — признак, что почву нужно известковать.</div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card" id="b7">
+      <h2><span class="ticket-num">7</span>Семейство Капустные (Brassicaceae / Крестоцветные)</h2>
+      <div class="summary">Двудольные. Цветок 4-членный (4 чашелистика, 4 лепестка крест-накрест). Плод — стручок или стручочек. Содержат горчичные масла (острый вкус).</div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Формула цветка</div>
+        <div class="formula">
+          <span class="f-part f-ch">Ч4</span>
+          <span class="f-part f-l">Л4</span>
+          <span class="f-part f-t">Т4+2</span>
+          <span class="f-part f-p">П1</span>
+        </div>
+        <div class="formula-legend">
+          <span>4 чашелистика</span>
+          <span>4 лепестка крест-накрест</span>
+          <span>Тычинок 6: 4 длинных + 2 коротких</span>
+          <span>Пестик 1</span>
+        </div>
+      </div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Положение</span>
+          <ul>
+            <li>Класс двудольные</li>
+            <li>Порядок Каперсоцветные</li>
+            <li>Раньше назывались Крестоцветные</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Цветок и плод</span>
+          <ul>
+            <li>Лепестки расположены крестом</li>
+            <li>Плод — стручок (длинный) или стручочек (короткий)</li>
+            <li>Соцветие — кисть</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Капуста, редис, редька, репа</li>
+            <li>Горчица, рапс</li>
+            <li>Хрен, кресс-салат</li>
+            <li>Сурепка, пастушья сумка (сорняки)</li>
+            <li>Левкой (декоративный)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Овощи (капуста, редис)</li>
+            <li>Масличные (рапс, горчица)</li>
+            <li>Лекарственные (пастушья сумка)</li>
+            <li>Сорняки</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">«Крестоцветные» — потому что 4 лепестка в виде креста. Острый вкус хрена и горчицы — это глюкозинолаты.</div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card" id="b8">
+      <h2><span class="ticket-num">8</span>Цианобактерии (Cyanobacteria, сине-зелёные водоросли)</h2>
+      <div class="summary">Древнейшие организмы (3,5 млрд лет). <b>Прокариоты</b> (нет ядра!), но фотосинтезируют как растения. Они «сделали» кислородную атмосферу Земли.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение клетки</span>
+          <ul>
+            <li>Прокариотическая (нет ядра, нет органелл)</li>
+            <li>Хлорофилл прямо в цитоплазме</li>
+            <li>Клеточная стенка из муреина</li>
+            <li>Пигменты: хлорофилл + фикоцианин (синий) + фикоэритрин (красный)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Тело</span>
+          <ul>
+            <li>Одноклеточные</li>
+            <li>Колониальные</li>
+            <li>Нитчатые (с гетероцистами для азотфиксации)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Питание и местообитание</span>
+          <ul>
+            <li>Автотрофы — фотосинтез</li>
+            <li>Многие фиксируют азот из воздуха</li>
+            <li>Везде: вода, почва, скалы, горячие источники</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Размножение</span>
+          <ul>
+            <li>Деление клетки</li>
+            <li>Распад нитей</li>
+            <li>Полового нет</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Носток</li>
+            <li>Анабена</li>
+            <li>Осциллятория</li>
+            <li>Спирулина (БАД)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Создали кислородную атмосферу</li>
+            <li>Обогащают почву азотом</li>
+            <li>«Цветение» воды (вредно)</li>
+            <li>Пища (спирулина)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Прокариоты = бактерии, без ядра. Эукариоты = всё остальное (растения, грибы, животные), с ядром. Цианобактерии — это бактерии, но фотосинтезируют.</div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card" id="b9">
+      <h2><span class="ticket-num">9</span>Понятие о виде</h2>
+      <div class="summary"><b>Вид</b> — основная единица систематики. Группа особей, похожих по строению, свободно скрещивающихся и дающих плодовитое потомство, занимающих общий ареал.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Критерии вида</span>
+          <ul>
+            <li><b>Морфологический</b> — внешнее и внутреннее строение</li>
+            <li><b>Физиологический</b> — сходство процессов</li>
+            <li><b>Биохимический</b> — состав белков, ДНК</li>
+            <li><b>Генетический</b> — одинаковый кариотип (хромосомы)</li>
+            <li><b>Экологический</b> — общие условия жизни</li>
+            <li><b>Географический</b> — общий ареал</li>
+            <li><b>Репродуктивный</b> — скрещиваются только между собой</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Название вида</span>
+          <ul>
+            <li>Бинарная номенклатура (К. Линней)</li>
+            <li>2 латинских слова: род + вид</li>
+            <li>Пример: <i>Pisum sativum</i> — горох посевной</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Систематика</span>
+          <ul>
+            <li>Царство → Отдел → Класс → Порядок → Семейство → Род → Вид</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Один критерий не работает — нужно несколько. Например, разные виды могут выглядеть одинаково (виды-двойники), а одна особь — меняться сезонно.</div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card" id="b10">
+      <h2><span class="ticket-num">10</span>Семейства Осоковые и Лилейные</h2>
+      <div class="summary">Оба — <b>однодольные</b>. Осоковые похожи на злаки, но стебель трёхгранный («осока — три грани»). Лилейные — луковичные с красивыми цветками 3-членного типа.</div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Формула цветка лилейных (3-членный)</div>
+        <div class="formula">
+          <span class="f-part f-o">О3+3</span>
+          <span class="f-part f-t">Т3+3</span>
+          <span class="f-part f-p">П(3)</span>
+        </div>
+        <div class="formula-legend">
+          <span>Околоцветник простой: 6 листочков в 2 круга по 3</span>
+          <span>Тычинок 6: 2 круга по 3</span>
+          <span>Пестик из 3 сросшихся плодолистиков</span>
+        </div>
+      </div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Осоковые (Cyperaceae)</span>
+          <ul>
+            <li>Класс однодольные</li>
+            <li>Стебель трёхгранный, без узлов</li>
+            <li>Листья 3-рядные</li>
+            <li>Цветки мелкие в колосках, опыление ветром</li>
+            <li>Растут на сырых местах</li>
+            <li>Представители: осока, камыш, пушица, папирус</li>
+            <li>Значение: торф, корм скоту, бумага из папируса</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Лилейные (Liliaceae)</span>
+          <ul>
+            <li>Класс однодольные</li>
+            <li>Луковица или корневище</li>
+            <li>Цветок 3-членный (см. формулу выше)</li>
+            <li>Околоцветник простой, ярко окрашен</li>
+            <li>Плод — коробочка или ягода</li>
+            <li>Представители: лилия, тюльпан, рябчик, ландыш</li>
+            <li>Значение: декоративные, лекарственные (ландыш), пища (лук, чеснок — раньше в этом семействе)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Положение</span>
+          <ul>
+            <li>Класс Однодольные (Liliopsida)</li>
+            <li>Лилейные — древнее семейство</li>
+            <li>Осоковые — более продвинутое (опыление ветром)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">«Осока — режет, камыш — круглый, тростник — с метёлкой» — народный мнемоник. Все они часто на болоте, но разные семейства!</div>
+    </div>
+
+    <!-- 11 -->
+    <div class="card" id="b11">
+      <h2><span class="ticket-num">11</span>Семейство Лютиковые (Ranunculaceae)</h2>
+      <div class="summary">Двудольные, <b>примитивное</b> семейство (близко к магнолиевым). Много тычинок и пестиков, расположены спирально. Многие ядовиты.</div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Формула цветка (типичная — лютик)</div>
+        <div class="formula">
+          <span class="f-part f-ch">Ч5</span>
+          <span class="f-part f-l">Л5</span>
+          <span class="f-part f-t">Т∞</span>
+          <span class="f-part f-p">П∞</span>
+        </div>
+        <div class="formula-legend">
+          <span>5 чашелистиков</span>
+          <span>5 лепестков</span>
+          <span>Тычинок много (∞ — признак древности)</span>
+          <span>Пестиков много</span>
+        </div>
+      </div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Положение</span>
+          <ul>
+            <li>Класс двудольные</li>
+            <li>Подкласс Ранункулиды</li>
+            <li>Одно из самых архаичных семейств</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Признаки</span>
+          <ul>
+            <li>Травы (редко лианы)</li>
+            <li>Листья без прилистников, рассечённые</li>
+            <li>Цветок: много тычинок и пестиков (спирально)</li>
+            <li>Околоцветник простой или двойной</li>
+            <li>Плод — листовка, орешек, ягода</li>
+            <li>Содержат алкалоиды (ядовитые!)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Лютик едкий («куриная слепота»)</li>
+            <li>Калужница</li>
+            <li>Ветреница (анемона)</li>
+            <li>Аконит (борец) — очень ядовит</li>
+            <li>Живокость (дельфиниум)</li>
+            <li>Купальница, прострел (сон-трава)</li>
+            <li>Пион</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Декоративные</li>
+            <li>Лекарственные (адонис — для сердца)</li>
+            <li>Ядовитые (аконит, лютик)</li>
+            <li>Сорняки</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">«Спиральное» расположение частей цветка — признак древности. Эволюция шла к фиксированному количеству и круговому расположению.</div>
+    </div>
+
+    <!-- 12 -->
+    <div class="card" id="b12">
+      <h2><span class="ticket-num">12</span>Семейства Сельдерейные и Паслёновые</h2>
+      <div class="summary">Сельдерейные (зонтичные) — соцветие <b>сложный зонтик</b>, плод — двусемянка. Паслёновые — цветок 5-членный, плод ягода или коробочка, содержат алкалоиды.</div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Сельдерейные</div>
+        <div class="formula">
+          <span class="f-part f-ch">Ч0</span>
+          <span class="f-part f-l">Л5</span>
+          <span class="f-part f-t">Т5</span>
+          <span class="f-part f-p">П(2)</span>
+        </div>
+        <div class="formula-legend">
+          <span>Чашечки нет</span>
+          <span>5 лепестков</span>
+          <span>5 тычинок</span>
+          <span>Пестик из 2 сросшихся плодолистиков</span>
+        </div>
+      </div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Паслёновые</div>
+        <div class="formula">
+          <span class="f-part f-ch">Ч(5)</span>
+          <span class="f-part f-l">Л(5)</span>
+          <span class="f-part f-t">Т5</span>
+          <span class="f-part f-p">П(2)</span>
+        </div>
+        <div class="formula-legend">
+          <span>5 сросшихся чашелистиков</span>
+          <span>5 сросшихся лепестков</span>
+          <span>5 тычинок</span>
+          <span>Пестик из 2 сросшихся плодолистиков</span>
+        </div>
+      </div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Сельдерейные (Apiaceae)</span>
+          <ul>
+            <li>Двудольные</li>
+            <li>Травы с полым стеблем</li>
+            <li>Листья сильно рассечённые</li>
+            <li>Соцветие — сложный зонтик</li>
+            <li>Плод — вислоплодник (двусемянка)</li>
+            <li>Эфирные масла</li>
+            <li>Представители: морковь, петрушка, укроп, сельдерей, тмин, кориандр, болиголов (ядовит!), борщевик</li>
+            <li>Значение: овощи, пряности, лекарственные, ядовитые</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Паслёновые (Solanaceae)</span>
+          <ul>
+            <li>Двудольные</li>
+            <li>Травы, кустарники</li>
+            <li>Сросшиеся лепестки</li>
+            <li>Плод — ягода или коробочка</li>
+            <li>Содержат алкалоиды (соланин, никотин)</li>
+            <li>Представители: картофель, томат, баклажан, перец, табак, белена, дурман, белладонна, петуния</li>
+            <li>Значение: пища, лекарства, наркотики, декоративные</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Положение</span>
+          <ul>
+            <li>Сельдерейные — порядок Аралиецветные</li>
+            <li>Паслёновые — порядок Паслёноцветные</li>
+            <li>Оба — продвинутые двудольные</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Зелёные клубни картофеля и зелёные томаты ядовиты — соланин. Болиголов (зонтичное) — это им отравили Сократа.</div>
+    </div>
+
+    <!-- 13 -->
+    <div class="card" id="b13">
+      <h2><span class="ticket-num">13</span>Семейство Астровые (Asteraceae / Сложноцветные)</h2>
+      <div class="summary">Самое <b>продвинутое</b> и многочисленное семейство двудольных (~25 000 видов). Соцветие — <b>корзинка</b> (выглядит как один цветок, но это много мелких).</div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Формула цветка</div>
+        <div class="formula">
+          <span class="f-part f-ch">Ч0</span>
+          <span class="f-part f-l">Л(5)</span>
+          <span class="f-part f-t">Т(5)</span>
+          <span class="f-part f-p">П(2)</span>
+        </div>
+        <div class="formula-legend">
+          <span>Чашечка превращена в хохолок (паппус)</span>
+          <span>5 сросшихся лепестков</span>
+          <span>5 сросшихся тычинок</span>
+          <span>Пестик из 2 сросшихся плодолистиков</span>
+        </div>
+      </div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Положение</span>
+          <ul>
+            <li>Класс двудольные</li>
+            <li>Порядок Астроцветные</li>
+            <li>Самое эволюционно молодое и большое семейство</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Признаки</span>
+          <ul>
+            <li>Соцветие — корзинка с обёрткой</li>
+            <li>Чашечка превращена в хохолок (паппус) для распространения</li>
+            <li>Венчик сросшийся, типы цветков:</li>
+            <li>— трубчатые (центр)</li>
+            <li>— язычковые (одуванчик весь)</li>
+            <li>— ложноязычковые (лепестки ромашки)</li>
+            <li>— воронковидные (васильки)</li>
+            <li>Плод — семянка</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Подсолнечник, топинамбур</li>
+            <li>Ромашка, василёк, одуванчик</li>
+            <li>Астра, георгин, хризантема</li>
+            <li>Полынь, тысячелистник</li>
+            <li>Цикорий, салат, артишок</li>
+            <li>Лопух, осот, бодяк (сорняки)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Масличные (подсолнечник)</li>
+            <li>Овощи (салат, артишок)</li>
+            <li>Лекарства (ромашка, календула, полынь)</li>
+            <li>Декоративные</li>
+            <li>Сорняки (одуванчик, осот)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Корзинка — не цветок, а соцветие. Один «цветок» одуванчика — это сотни маленьких язычковых цветков на общем ложе.</div>
+    </div>
+
+    <!-- 14 -->
+    <div class="card" id="b14">
+      <h2><span class="ticket-num">14</span>Семейство Розовые (Rosaceae)</h2>
+      <div class="summary">Двудольные. Цветок правильный, 5-членный, много тычинок. Разнообразные плоды: яблоко, костянка, многоорешек. Огромное хозяйственное значение.</div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Формула цветка</div>
+        <div class="formula">
+          <span class="f-part f-ch">Ч5</span>
+          <span class="f-part f-l">Л5</span>
+          <span class="f-part f-t">Т∞</span>
+          <span class="f-part f-p">П1 или ∞</span>
+        </div>
+        <div class="formula-legend">
+          <span>5 чашелистиков</span>
+          <span>5 лепестков</span>
+          <span>Тычинок много</span>
+          <span>Пестик один (вишня) или много (малина)</span>
+        </div>
+      </div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Положение</span>
+          <ul>
+            <li>Класс двудольные</li>
+            <li>Порядок Розоцветные</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Признаки</span>
+          <ul>
+            <li>Деревья, кустарники, травы</li>
+            <li>Листья с прилистниками</li>
+            <li>Гипантий (расширенное цветоложе)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Подсемейства и плоды</span>
+          <ul>
+            <li>Спирейные — листовка (спирея)</li>
+            <li>Розовые — многоорешек (шиповник, малина, земляника)</li>
+            <li>Яблоневые — яблоко (яблоня, груша, рябина)</li>
+            <li>Сливовые — костянка (вишня, слива, абрикос)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Яблоня, груша, айва, рябина</li>
+            <li>Вишня, слива, абрикос, персик, миндаль</li>
+            <li>Малина, ежевика, земляника, клубника</li>
+            <li>Шиповник, роза</li>
+            <li>Манжетка, лапчатка</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Плодовые культуры (главное!)</li>
+            <li>Декоративные (розы)</li>
+            <li>Лекарственные (шиповник — витамин С)</li>
+            <li>Эфирные масла</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">«Яблоко» (как плод) — это не только у яблони, но и у груши, айвы, рябины. А «ягода» земляники — на самом деле многоорешек на сочном цветоложе.</div>
+    </div>
+
+    <!-- 15 -->
+    <div class="card" id="b15">
+      <h2><span class="ticket-num">15</span>Отдел Голосеменные (Pinophyta)</h2>
+      <div class="summary">Семенные растения, у которых семена лежат «голо» на чешуях шишек (нет плода!). В основном хвойные. Опыление ветром.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение</span>
+          <ul>
+            <li>Деревья и кустарники (трав нет)</li>
+            <li>Стержневой корень</li>
+            <li>Листья — хвоя или чешуи</li>
+            <li>Древесина из трахеид (без сосудов)</li>
+            <li>Смоляные ходы</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Цикл развития</span>
+          <ul>
+            <li>Преобладает спорофит</li>
+            <li>Шишки мужские (с пыльцой) и женские (с семязачатками)</li>
+            <li>Опыление ветром</li>
+            <li>Оплодотворение БЕЗ воды (пыльцевая трубка)</li>
+            <li>Семя развивается на чешуе шишки открыто</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Классификация</span>
+          <ul>
+            <li>Класс Хвойные: сосна, ель, лиственница, кедр, пихта, можжевельник, кипарис, секвойя, тис</li>
+            <li>Класс Гинкговые: гинкго билоба</li>
+            <li>Класс Саговниковые: саговник</li>
+            <li>Класс Гнетовые: вельвичия, эфедра</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Тайга — главные леса умеренного пояса</li>
+            <li>Древесина (стройматериал, бумага)</li>
+            <li>Смола, скипидар, канифоль</li>
+            <li>Кедровые орехи, ягоды можжевельника</li>
+            <li>Лекарственные (тис → таксол против рака)</li>
+            <li>Выделяют фитонциды</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">«Голые семена» — потому что лежат открыто на чешуях шишек, в отличие от покрытосеменных, где семя спрятано внутри плода.</div>
+    </div>
+
+    <!-- 16 -->
+    <div class="card" id="b16">
+      <h2><span class="ticket-num">16</span>Отдел Покрытосеменные (Magnoliophyta)</h2>
+      <div class="summary">Самая молодая и многочисленная группа растений (~250 000 видов). Семя <b>защищено плодом</b>. Есть цветок. Двойное оплодотворение.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Происхождение</span>
+          <ul>
+            <li>Появились в меловом периоде (~140 млн лет назад)</li>
+            <li>Произошли вероятно от древних голосеменных</li>
+            <li>Прародители близки к магнолиевым</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Главные признаки</span>
+          <ul>
+            <li>Есть цветок и плод</li>
+            <li>Семя защищено стенкой плода</li>
+            <li>Двойное оплодотворение (С.Г. Навашин, 1898)</li>
+            <li>Сосуды в древесине (лучше проведение воды)</li>
+            <li>Гаметофит сильно редуцирован</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Чередование поколений</span>
+          <ul>
+            <li>Спорофит (2n) — само растение</li>
+            <li>Мужской гаметофит — пыльцевое зерно</li>
+            <li>Женский гаметофит — зародышевый мешок (8 ядер)</li>
+            <li>Двойное оплодотворение: 1 спермий + яйцеклетка → зародыш (2n); 2 спермий + центральная клетка → эндосперм (3n)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Основа всех экосистем суши</li>
+            <li>Все культурные растения (зерно, овощи, фрукты)</li>
+            <li>Древесина, волокна, лекарства</li>
+            <li>Кислород, кормят животных и людей</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Двойное оплодотворение — уникальная фишка покрытосеменных: один спермий идёт к яйцеклетке, второй — к центральной клетке, образуя питательный эндосперм для зародыша.</div>
+    </div>
+
+    <!-- 17 -->
+    <div class="card" id="b17">
+      <h2><span class="ticket-num">17</span>Отдел Зелёные водоросли (Chlorophyta)</h2>
+      <div class="summary">От одноклеточных до многоклеточных. Хлорофилл a и b (как у высших растений!). Запасное вещество — крахмал. Предки наземных растений.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение клетки</span>
+          <ul>
+            <li>Эукариоты (есть ядро)</li>
+            <li>Хлоропласты с хлорофиллом a и b</li>
+            <li>Клеточная стенка из целлюлозы</li>
+            <li>Запас — крахмал</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Тело</span>
+          <ul>
+            <li>Одноклеточные (хламидомонада, хлорелла)</li>
+            <li>Колониальные (вольвокс, пандорина)</li>
+            <li>Нитчатые (улотрикс, спирогира)</li>
+            <li>Пластинчатые (ульва — морской салат)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Размножение</span>
+          <ul>
+            <li>Бесполое: деление, зооспоры</li>
+            <li>Половое: изогамия, гетерогамия, оогамия, конъюгация</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Местообитание и питание</span>
+          <ul>
+            <li>Пресные и солёные водоёмы</li>
+            <li>Влажная почва, кора деревьев</li>
+            <li>Автотрофы — фотосинтез</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Хламидомонада, хлорелла</li>
+            <li>Вольвокс</li>
+            <li>Спирогира, улотрикс</li>
+            <li>Ульва, кладофора</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Кислород в воду</li>
+            <li>Корм для рыб</li>
+            <li>Пища (ульва, хлорелла)</li>
+            <li>Очистка воды</li>
+            <li>«Цветение» воды</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">От зелёных водорослей произошли все высшие растения — у них тот же хлорофилл и тот же запасной крахмал.</div>
+    </div>
+
+    <!-- 18 -->
+    <div class="card" id="b18">
+      <h2><span class="ticket-num">18</span>Отдел Моховидные (Bryophyta)</h2>
+      <div class="summary">Высшие споровые. Уникально: <b>преобладает гаметофит</b> (зелёное растение), а спорофит — коробочка на ножке, паразитирующая на гаметофите. Без настоящих корней.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение</span>
+          <ul>
+            <li>Стебель и листья (без проводящих тканей у большинства)</li>
+            <li>Ризоиды вместо корней</li>
+            <li>Маленькие, до 30 см</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Цикл развития</span>
+          <ul>
+            <li>Преобладает гаметофит (n) — зелёное растение!</li>
+            <li>Антеридии и архегонии</li>
+            <li>Оплодотворение в воде</li>
+            <li>Зигота → спорофит (коробочка на ножке) — на гаметофите</li>
+            <li>Споры → протонема → новый гаметофит</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Классификация</span>
+          <ul>
+            <li>Печёночные (маршанция)</li>
+            <li>Антоцеротовые</li>
+            <li>Листостебельные:
+              <ul><li>Зелёные мхи (кукушкин лён)</li>
+              <li>Сфагновые мхи (сфагнум)</li></ul>
+            </li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Местообитание</span>
+          <ul>
+            <li>Влажные, тенистые места</li>
+            <li>Болота (сфагнум)</li>
+            <li>Леса, скалы, тундра</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Образуют торф (сфагнум)</li>
+            <li>Заболачивают</li>
+            <li>Удерживают влагу в лесу</li>
+            <li>Антисептик (сфагнум при ранениях на войне)</li>
+            <li>Кров для мелких животных</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Сфагнум содержит сфагнол (антисептик) и впитывает воду в 20 раз больше своего веса. Используется как заменитель ваты.</div>
+    </div>
+
+    <!-- 19 -->
+    <div class="card" id="b19">
+      <h2><span class="ticket-num">19</span>Отдел Плауновидные (Lycopodiophyta)</h2>
+      <div class="summary">Древнейшие высшие споровые. Стелющиеся стебли с мелкими листьями. Споры в спороносных колосках. Древние плауны (лепидодендроны) — образовали уголь.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Строение</span>
+          <ul>
+            <li>Стебель ползучий, дихотомически ветвится</li>
+            <li>Листья мелкие (микрофиллы)</li>
+            <li>Корни придаточные</li>
+            <li>Споры в колосках на верхушках побегов</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Цикл развития</span>
+          <ul>
+            <li>Преобладает спорофит</li>
+            <li>Споры → заросток (гаметофит, развивается под землёй ~15 лет!)</li>
+            <li>Заросток в симбиозе с грибом</li>
+            <li>Оплодотворение в воде</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Классификация</span>
+          <ul>
+            <li>Плауновые (плаун булавовидный)</li>
+            <li>Полушниковые (селагинелла, полушник)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Плаун булавовидный</li>
+            <li>Плаун годичный</li>
+            <li>Селагинелла</li>
+            <li>Баранец</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Древние плауны (карбон) → каменный уголь</li>
+            <li>Споры — детская присыпка, для литья металлов</li>
+            <li>Лекарства (баранец)</li>
+            <li>Декоративные (селагинелла)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Споры плауна (ликоподий) гидрофобны — на воде не тонут. В пиротехнике дают яркую вспышку.</div>
+    </div>
+
+    <!-- 20 -->
+    <div class="card" id="b20">
+      <h2><span class="ticket-num">20</span>Общая характеристика водорослей (Algae)</h2>
+      <div class="summary">Низшие растения. Тело — <b>слоевище (таллом)</b>, нет корней/листьев/стеблей. Живут в воде, фотосинтезируют. Отделы различают по пигментам.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Общие признаки</span>
+          <ul>
+            <li>Тело — таллом (без органов)</li>
+            <li>Автотрофы — фотосинтез</li>
+            <li>В клетках хлоропласты с разными пигментами</li>
+            <li>Размножение бесполое и половое</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Зелёные (Chlorophyta)</span>
+          <ul>
+            <li>Хлорофилл a, b</li>
+            <li>Запас — крахмал</li>
+            <li>Пресная и солёная вода</li>
+            <li>Хламидомонада, спирогира, ульва</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Бурые (Phaeophyta)</span>
+          <ul>
+            <li>Хлорофилл + фукоксантин (бурый)</li>
+            <li>Запас — ламинарин, манит</li>
+            <li>В морях, крупные</li>
+            <li>Ламинария (морская капуста), фукус, саргассум</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Красные (Rhodophyta)</span>
+          <ul>
+            <li>Хлорофилл + фикоэритрин (красный)</li>
+            <li>Глубоко в море (красный свет лучше проникает)</li>
+            <li>Порфира, филлофора, кораллина</li>
+            <li>Дают агар-агар</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Диатомовые (Bacillariophyta)</span>
+          <ul>
+            <li>Одноклеточные с панцирем из кремнезёма</li>
+            <li>Образуют диатомит</li>
+            <li>Основа планктона</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Кислород на Земле (~30%)</li>
+            <li>Основа пищевых цепей в воде</li>
+            <li>Пища (ламинария, порфира)</li>
+            <li>Агар-агар, йод, удобрения</li>
+            <li>Образование осадочных пород</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Цвет водорослей зависит от глубины: зелёные — у поверхности, бурые — глубже, красные — на самой большой глубине, потому что разные пигменты ловят разные длины волн света.</div>
+    </div>
+
+    <!-- 21 -->
+    <div class="card" id="b21">
+      <h2><span class="ticket-num">21</span>Семейство Мятликовые (Poaceae / Злаки)</h2>
+      <div class="summary"><b>Однодольные</b>. Стебель — соломина (полый, с узлами). Листья линейные с влагалищем. Цветок неприметный, опыление ветром. Плод — зерновка.</div>
+      <div class="formula-block">
+        <div class="formula-label">🌸 Формула цветка</div>
+        <div class="formula">
+          <span class="f-part f-o">О(2)+2</span>
+          <span class="f-part f-t">Т3</span>
+          <span class="f-part f-p">П1</span>
+        </div>
+        <div class="formula-legend">
+          <span>Околоцветник: 2 цветковые чешуи + 2 плёнки (лодикулы)</span>
+          <span>3 тычинки (свисают на длинных нитях)</span>
+          <span>Пестик 1, с двумя перистыми рыльцами</span>
+        </div>
+      </div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Положение</span>
+          <ul>
+            <li>Класс однодольные</li>
+            <li>Порядок Мятликоцветные</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Признаки</span>
+          <ul>
+            <li>Стебель — соломина (полый, с заполненными узлами)</li>
+            <li>Лист: влагалище + язычок + пластинка</li>
+            <li>Жилкование параллельное</li>
+            <li>Корневая система мочковатая</li>
+            <li>Цветки в колосках, собранных в соцветия</li>
+            <li>Соцветия: сложный колос (пшеница), метёлка (овёс), султан (тимофеевка), початок (кукуруза)</li>
+            <li>Плод — зерновка (околоплодник срастается с семенем)</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Представители</span>
+          <ul>
+            <li>Хлебные: пшеница, рожь, ячмень, овёс, кукуруза, рис, просо</li>
+            <li>Кормовые: тимофеевка, овсяница, мятлик, ежа</li>
+            <li>Сахарный тростник</li>
+            <li>Бамбук</li>
+            <li>Сорняки: пырей, овсюг</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Значение</span>
+          <ul>
+            <li>Главная пища человечества (хлеб, рис, кукуруза)</li>
+            <li>Корм скоту</li>
+            <li>Сахар (тростник)</li>
+            <li>Стройматериал (бамбук)</li>
+            <li>Газоны, луга, степи</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Зерновка — особый тип плода, где оболочка плода и оболочка семени срослись (то, что мы называем «зерно пшеницы»).</div>
+    </div>
+
+    <!-- 22 -->
+    <div class="card" id="b22">
+      <h2><span class="ticket-num">22</span>Классы Однодольные и Двудольные</h2>
+      <div class="summary">Два класса покрытосеменных. Различаются по числу <b>семядолей</b> в зародыше, а также по корням, листьям, стеблям и цветкам.</div>
+      <div class="mindmap">
+        <div class="branch"><span class="b-title">Однодольные (Liliopsida)</span>
+          <ul>
+            <li>1 семядоля в зародыше</li>
+            <li>Корневая система мочковатая</li>
+            <li>Листья простые, жилкование параллельное или дуговое</li>
+            <li>Стебель не утолщается (нет камбия)</li>
+            <li>Цветок 3-членный</li>
+            <li>В основном травы</li>
+            <li>Семейства: Злаки, Лилейные, Осоковые, Орхидные, Пальмы</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Двудольные (Magnoliopsida)</span>
+          <ul>
+            <li>2 семядоли в зародыше</li>
+            <li>Корневая система стержневая</li>
+            <li>Листья простые и сложные, жилкование сетчатое</li>
+            <li>Есть камбий → стебель утолщается</li>
+            <li>Цветок 4- или 5-членный</li>
+            <li>Травы, кустарники, деревья</li>
+            <li>Семейства: Розовые, Бобовые, Капустные, Астровые, Паслёновые, Лютиковые, Зонтичные</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Происхождение</span>
+          <ul>
+            <li>Двудольные — древнее</li>
+            <li>Однодольные произошли от примитивных двудольных</li>
+            <li>Двудольных ~200 000 видов, однодольных ~60 000</li>
+          </ul>
+        </div>
+        <div class="branch"><span class="b-title">Исключения</span>
+          <ul>
+            <li>Подорожник — двудольный, но жилкование дуговое</li>
+            <li>Вороний глаз — однодольный, но жилкование сетчатое</li>
+            <li>Поэтому смотрят несколько признаков сразу</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extra">Семядоля — первый лист зародыша в семени. Когда фасоль прорастает, видны 2 толстые семядоли — это двудольное. У пшеницы — 1 семядоля.</div>
+    </div>
+
+    <!-- GLOSSARY -->
+    <div class="glossary" id="glossary">
+      <h2>📖 Глоссарий — простые определения</h2>
+      <div class="gloss-grid">
+        <div class="gloss-item"><b>Автотроф</b> — сам делает себе еду из неорганики (растения через фотосинтез).</div>
+        <div class="gloss-item"><b>Гетеротроф</b> — питается готовой органикой (грибы, животные).</div>
+        <div class="gloss-item"><b>Прокариоты</b> — клетка без ядра (бактерии, цианобактерии).</div>
+        <div class="gloss-item"><b>Эукариоты</b> — клетка с ядром (растения, грибы, животные).</div>
+        <div class="gloss-item"><b>Спорофит</b> — поколение, образующее споры (диплоидное, 2n).</div>
+        <div class="gloss-item"><b>Гаметофит</b> — поколение, образующее гаметы (гаплоидное, n).</div>
+        <div class="gloss-item"><b>Спора</b> — клетка для бесполого размножения и расселения.</div>
+        <div class="gloss-item"><b>Гамета</b> — половая клетка (сперматозоид, яйцеклетка).</div>
+        <div class="gloss-item"><b>Зигота</b> — оплодотворённая яйцеклетка (2n).</div>
+        <div class="gloss-item"><b>Антеридий</b> — мужской орган (производит сперматозоиды) у мхов, папоротников.</div>
+        <div class="gloss-item"><b>Архегоний</b> — женский орган (производит яйцеклетку) у мхов, папоротников.</div>
+        <div class="gloss-item"><b>Слоевище (таллом)</b> — тело без органов (у водорослей, лишайников).</div>
+        <div class="gloss-item"><b>Ризоиды</b> — нитевидные выросты вместо корней (у мхов, водорослей).</div>
+        <div class="gloss-item"><b>Мицелий</b> — грибница, тело гриба из нитей-гиф.</div>
+        <div class="gloss-item"><b>Симбиоз</b> — взаимовыгодное сожительство двух организмов.</div>
+        <div class="gloss-item"><b>Микориза</b> — симбиоз гриба с корнями растения.</div>
+        <div class="gloss-item"><b>Фотосинтез</b> — образование органики из CO₂ и воды на свету (с выделением O₂).</div>
+        <div class="gloss-item"><b>Хлорофилл</b> — зелёный пигмент, ловит свет.</div>
+        <div class="gloss-item"><b>Хлоропласт</b> — органелла клетки, где идёт фотосинтез.</div>
+        <div class="gloss-item"><b>Эндосперм</b> — питательная ткань в семени.</div>
+        <div class="gloss-item"><b>Семядоля</b> — первый лист зародыша в семени.</div>
+        <div class="gloss-item"><b>Околоцветник простой</b> — все листочки одинаковые (тюльпан).</div>
+        <div class="gloss-item"><b>Околоцветник двойной</b> — есть чашечка и венчик (роза).</div>
+        <div class="gloss-item"><b>Соцветие</b> — группа цветков на одном побеге (колос, кисть, зонтик, корзинка).</div>
+        <div class="gloss-item"><b>Стробил (колосок спороносный)</b> — собрание спороносных листьев.</div>
+        <div class="gloss-item"><b>Сорус</b> — кучка спорангиев на нижней стороне листа папоротника.</div>
+        <div class="gloss-item"><b>Заросток</b> — гаметофит папоротников, маленькая зелёная пластинка.</div>
+        <div class="gloss-item"><b>Камбий</b> — образовательная ткань, дающая утолщение стебля.</div>
+        <div class="gloss-item"><b>Бинарная номенклатура</b> — название вида из двух слов: род + вид (К. Линней).</div>
+        <div class="gloss-item"><b>Ареал</b> — область распространения вида на Земле.</div>
+        <div class="gloss-item"><b>Филогенетика</b> — изучает родство и происхождение групп организмов.</div>
+        <div class="gloss-item"><b>Систематика</b> — наука о классификации живых организмов.</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer style="text-align:center; padding: 30px; color:#666; font-size:13px;">
+  Удачи на зачёте! 🌱
+</footer>
+
+</body>
+</html>

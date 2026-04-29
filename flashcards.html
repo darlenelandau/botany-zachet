@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ботаника — карточки для самопроверки</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+    color: #1b3a1b;
+    line-height: 1.5;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    text-align: center;
+    padding: 22px;
+    background: #2e7d32;
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 700px;
+  }
+  header h1 { font-size: 24px; margin-bottom: 6px; }
+  header p { opacity: 0.92; font-size: 14px; }
+  header a { color: #fff; text-decoration: underline; opacity: 0.9; font-size: 13px; }
+  .page-switch {
+    display: inline-flex;
+    margin-top: 14px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .page-switch a, .page-switch span {
+    padding: 8px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .page-switch a:hover { background: rgba(255,255,255,0.2); }
+  .page-switch-active { background: white; color: #2e7d32 !important; }
+
+  .controls {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .progress {
+    background: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2e7d32;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .controls-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    background: white;
+    color: #2e7d32;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:hover { background: #c8e6c9; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: #2e7d32; color: white; }
+  .btn-primary:hover { background: #1b5e20; }
+
+  .card-stage {
+    width: 100%;
+    max-width: 700px;
+    perspective: 1500px;
+    margin-bottom: 16px;
+  }
+  .card {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .face-front {
+    background: white;
+    border-top: 6px solid #66bb6a;
+  }
+  .face-back {
+    background: linear-gradient(135deg, #fff8e1 0%, #fff3e0 100%);
+    border-top: 6px solid #ff9800;
+    transform: rotateY(180deg);
+  }
+  .face-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #66bb6a;
+    margin-bottom: 8px;
+  }
+  .face-back .face-label { color: #ff9800; }
+  .ticket-badge {
+    display: inline-block;
+    background: #2e7d32;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+  .face-back .ticket-badge { background: #e65100; }
+
+  .question {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1b5e20;
+    line-height: 1.3;
+    margin-top: 10px;
+  }
+  .hint {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .answer {
+    font-size: 15px;
+    color: #3e2723;
+  }
+  .answer ul { padding-left: 22px; margin-top: 8px; }
+  .answer li { margin: 5px 0; }
+  .answer b { color: #bf360c; }
+
+  nav-bottom { display: flex; }
+  .nav-bottom {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-bottom button {
+    flex: 1;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .filter-bar {
+    width: 100%;
+    max-width: 700px;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    font-size: 13px;
+  }
+  .filter-bar label { color: #555; margin-right: 8px; }
+  .filter-bar select {
+    padding: 6px 10px;
+    border: 1px solid #c5e1a5;
+    border-radius: 6px;
+    font-size: 13px;
+    background: white;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .face { padding: 20px; }
+    .question { font-size: 18px; }
+    .answer { font-size: 14px; }
+    header h1 { font-size: 20px; }
+    .card { min-height: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎴 Карточки для самопроверки</h1>
+  <p>Жми на карточку, чтобы перевернуть. Стрелки или кнопки — вперёд/назад.</p>
+  <nav class="page-switch">
+    <a href="index.html">← 📖 Теория</a>
+    <span class="page-switch-active">🎴 Карточки</span>
+  </nav>
+</header>
+
+<div class="filter-bar">
+  <label>Режим:</label>
+  <select id="mode">
+    <option value="all">Все карточки (60+)</option>
+    <option value="families">Только семейства (формулы цветков)</option>
+    <option value="divisions">Только отделы (грибы, мхи, водоросли...)</option>
+    <option value="terms">Только термины</option>
+  </select>
+  <label style="margin-left:14px;">Порядок:</label>
+  <select id="order">
+    <option value="seq">По порядку</option>
+    <option value="shuffle">Перемешать</option>
+  </select>
+</div>
+
+<div class="controls">
+  <div class="progress" id="progress">1 / 60</div>
+  <div class="controls-buttons">
+    <button class="btn" id="reset">↻ Сначала</button>
+    <button class="btn" id="shuffle-btn">🔀 Перемешать</button>
+  </div>
+</div>
+
+<div class="card-stage">
+  <div class="card" id="card">
+    <div class="face face-front">
+      <div class="face-label">Вопрос</div>
+      <div class="ticket-badge" id="badge-front">Билет 1</div>
+      <div class="question" id="question">Загрузка...</div>
+      <div class="hint">👆 кликни / тапни — увидишь ответ</div>
+    </div>
+    <div class="face face-back">
+      <div class="face-label">Ответ</div>
+      <div class="ticket-badge" id="badge-back">Билет 1</div>
+      <div class="answer" id="answer"></div>
+      <div class="hint">👆 кликни — назад к вопросу</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-bottom">
+  <button class="btn" id="prev">← Назад</button>
+  <button class="btn btn-primary" id="next">Дальше →</button>
+</div>
+
+<script>
+const CARDS = [
+  // ===== Семейства / формулы =====
+  { cat: "families", t: 3, q: "Семейство Бобовые: формула цветка?",
+    a: "<b>Ч(5) Л1+2+(2) Т(9)+1 П1</b><ul><li>5 сросшихся чашелистиков</li><li>1 парус + 2 весла + 2 сросшиеся в лодочку</li><li>10 тычинок: 9 сросшихся + 1 свободная</li><li>Пестик 1, плод — боб</li></ul>" },
+  { cat: "families", t: 3, q: "Что особенного на корнях бобовых?",
+    a: "<b>Клубеньки с азотфиксирующими бактериями (ризобиями).</b> Они фиксируют азот из воздуха → бобовые обогащают почву азотом, поэтому их сажают как сидераты." },
+  { cat: "families", t: 7, q: "Семейство Капустные: формула цветка?",
+    a: "<b>Ч4 Л4 Т4+2 П1</b><ul><li>4 чашелистика, 4 лепестка крест-накрест</li><li>6 тычинок: 4 длинных + 2 коротких</li><li>Плод — стручок или стручочек</li><li>Соцветие — кисть</li></ul>" },
+  { cat: "families", t: 7, q: "Капустные — представители (5+)?",
+    a: "Капуста, редис, редька, репа, горчица, рапс, хрен, левкой, пастушья сумка." },
+  { cat: "families", t: 10, q: "Лилейные: формула цветка?",
+    a: "<b>О3+3 Т3+3 П(3)</b> — цветок 3-членный.<ul><li>Околоцветник простой: 6 листочков в 2 круга</li><li>6 тычинок в 2 круга</li><li>Пестик из 3 сросшихся плодолистиков</li></ul>" },
+  { cat: "families", t: 10, q: "Чем отличаются осоковые от злаков?",
+    a: "<b>Стебель трёхгранный</b> (не круглый), <b>без узлов</b>, листья 3-рядные. Растут на сырых местах. Образуют торф." },
+  { cat: "families", t: 11, q: "Лютиковые: какая формула? Чем примечательны?",
+    a: "<b>Ч5 Л5 Т∞ П∞</b><ul><li>Много тычинок и пестиков (спирально) — <b>признак примитивности</b></li><li>Близки к магнолиевым</li><li>Многие ядовиты (аконит, лютик)</li></ul>" },
+  { cat: "families", t: 12, q: "Сельдерейные (зонтичные): формула?",
+    a: "<b>Ч0 Л5 Т5 П(2)</b><ul><li>Чашечки нет</li><li>Соцветие — сложный зонтик</li><li>Плод — двусемянка (вислоплодник)</li><li>Эфирные масла</li></ul>" },
+  { cat: "families", t: 12, q: "Паслёновые: формула?",
+    a: "<b>Ч(5) Л(5) Т5 П(2)</b><ul><li>Лепестки сросшиеся</li><li>Плод — ягода или коробочка</li><li>Содержат алкалоиды (соланин, никотин)</li></ul>" },
+  { cat: "families", t: 12, q: "Назови ядовитые зонтичные и паслёновые.",
+    a: "<b>Зонтичные:</b> болиголов (им отравили Сократа), вёх ядовитый.<br><b>Паслёновые:</b> белена, дурман, белладонна; зелёные клубни картофеля и зелёные томаты (соланин)." },
+  { cat: "families", t: 13, q: "Астровые: формула? Что такое корзинка?",
+    a: "<b>Ч0 Л(5) Т(5) П(2)</b><ul><li>Чашечка превращена в хохолок (паппус)</li><li><b>Корзинка</b> — соцветие из множества мелких цветков на общем ложе с обёрткой</li><li>Самое большое и продвинутое семейство двудольных</li></ul>" },
+  { cat: "families", t: 13, q: "4 типа цветков в корзинке астровых?",
+    a: "<ul><li><b>Трубчатые</b> — центр (бодяк, ромашка центр)</li><li><b>Язычковые</b> — все цветки одуванчика</li><li><b>Ложноязычковые</b> — белые «лепестки» ромашки</li><li><b>Воронковидные</b> — краевые цветки василька</li></ul>" },
+  { cat: "families", t: 14, q: "Розовые: формула цветка? Особенность?",
+    a: "<b>Ч5 Л5 Т∞ П1 или ∞</b><ul><li>Гипантий (расширенное цветоложе)</li><li>4 типа плодов в семействе: яблоко, костянка, многоорешек, листовка</li></ul>" },
+  { cat: "families", t: 14, q: "4 подсемейства Розовых и их плоды?",
+    a: "<ul><li><b>Спирейные</b> — листовка</li><li><b>Розовые</b> — многоорешек (шиповник, малина, земляника)</li><li><b>Яблоневые</b> — яблоко (яблоня, груша, рябина)</li><li><b>Сливовые</b> — костянка (вишня, слива, абрикос)</li></ul>" },
+  { cat: "families", t: 21, q: "Мятликовые (злаки): формула? Стебель?",
+    a: "<b>О(2)+2 Т3 П1</b><ul><li>Стебель — <b>соломина</b> (полый, с заполненными узлами)</li><li>3 тычинки свисают</li><li>Плод — <b>зерновка</b> (оболочка плода срослась с семенем)</li><li>Опыление ветром</li></ul>" },
+  { cat: "families", t: 21, q: "Соцветия злаков (примеры)?",
+    a: "<ul><li>Сложный колос — пшеница, рожь</li><li>Метёлка — овёс, рис</li><li>Султан — тимофеевка</li><li>Початок — кукуруза</li></ul>" },
+
+  // ===== Отделы / царства =====
+  { cat: "divisions", t: 2, q: "Грибы: автотрофы или гетеротрофы? Из чего стенка клетки?",
+    a: "<b>Гетеротрофы</b>, питаются всасыванием. Клеточная стенка из <b>хитина</b> (как у насекомых!). Запасное вещество — гликоген (как у животных)." },
+  { cat: "divisions", t: 2, q: "Что такое микориза?",
+    a: "<b>«Грибокорень»</b> — симбиоз гриба с корнями дерева: гриб даёт воду и минералы, дерево — сахара." },
+  { cat: "divisions", t: 2, q: "4 класса грибов с примерами?",
+    a: "<ul><li>Зигомицеты — мукор</li><li>Аскомицеты (сумчатые) — дрожжи, сморчки, пеницилл</li><li>Базидиомицеты (шляпочные) — белый, мухомор</li><li>Дейтеромицеты — несовершенные</li></ul>" },
+  { cat: "divisions", t: 4, q: "Папоротники: что преобладает в цикле — спорофит или гаметофит? Что мы видим?",
+    a: "<b>Преобладает спорофит</b> (то, что мы видим — листья-вайи). Гаметофит — маленький заросток в форме сердечка, живёт отдельно. Для оплодотворения <b>нужна вода</b>." },
+  { cat: "divisions", t: 4, q: "Что такое сорусы? Как растут вайи?",
+    a: "<b>Сорусы</b> — кучки спорангиев на нижней стороне листа. Молодые вайи раскручиваются <b>«улиткой»</b>." },
+  { cat: "divisions", t: 5, q: "Лишайник — это что такое?",
+    a: "<b>Симбиоз гриба и водоросли</b> (или цианобактерии). Гриб даёт воду/защиту, водоросль — сахара через фотосинтез. Очень медленные. Индикаторы чистого воздуха." },
+  { cat: "divisions", t: 5, q: "3 типа слоевища лишайников?",
+    a: "<ul><li><b>Накипные</b> — корка на камне</li><li><b>Листоватые</b> — пластинки (пармелия)</li><li><b>Кустистые</b> — кустики (ягель, бородач)</li></ul>" },
+  { cat: "divisions", t: 6, q: "Хвощи: чем пропитан стебель? Особенность строения?",
+    a: "Стебель пропитан <b>кремнезёмом</b> (жёсткий). Стебель членистый, с узлами и междоузлиями (как бамбук). Боковые веточки и листья-чешуйки в мутовках." },
+  { cat: "divisions", t: 6, q: "Какие 2 побега у хвоща полевого?",
+    a: "<ul><li><b>Весной</b> — бурый спороносный побег</li><li><b>Летом</b> — зелёный фотосинтезирующий</li></ul>Индикатор кислых почв." },
+  { cat: "divisions", t: 8, q: "Цианобактерии — это растения или бактерии?",
+    a: "<b>Бактерии</b> (прокариоты — нет ядра!), но фотосинтезируют как растения. Создали кислородную атмосферу Земли (~3,5 млрд лет назад)." },
+  { cat: "divisions", t: 8, q: "Какие пигменты у цианобактерий?",
+    a: "Хлорофилл + <b>фикоцианин (синий)</b> + фикоэритрин (красный). Поэтому «сине-зелёные»." },
+  { cat: "divisions", t: 15, q: "Голосеменные: почему так называются?",
+    a: "Семена лежат <b>«голо»</b> на чешуях шишек — нет плода! В отличие от покрытосеменных, где семя спрятано внутри плода." },
+  { cat: "divisions", t: 15, q: "Голосеменные: нужна ли вода для оплодотворения?",
+    a: "<b>Нет!</b> Это их прорыв — пыльца переносится ветром, образует пыльцевую трубку. Поэтому смогли заселить сухие места." },
+  { cat: "divisions", t: 15, q: "4 класса голосеменных?",
+    a: "<ul><li><b>Хвойные</b> — сосна, ель, кедр, тис</li><li><b>Гинкговые</b> — гинкго билоба</li><li><b>Саговниковые</b> — саговник</li><li><b>Гнетовые</b> — вельвичия, эфедра</li></ul>" },
+  { cat: "divisions", t: 16, q: "Что такое двойное оплодотворение и кто его открыл?",
+    a: "Открыл <b>С.Г. Навашин (1898)</b>, признак покрытосеменных:<ul><li>1-й спермий + яйцеклетка → зародыш (2n)</li><li>2-й спермий + центральная клетка → эндосперм (3n)</li></ul>" },
+  { cat: "divisions", t: 16, q: "Главные эволюционные приобретения покрытосеменных?",
+    a: "<ul><li>Цветок и плод (защита семени)</li><li>Двойное оплодотворение</li><li>Сосуды в древесине (быстрое проведение воды)</li><li>Сильно редуцированный гаметофит</li></ul>" },
+  { cat: "divisions", t: 17, q: "Зелёные водоросли: какие пигменты, запасное вещество?",
+    a: "<b>Хлорофилл a и b</b> (как у высших растений!), запас — <b>крахмал</b>. Стенка из целлюлозы. От зелёных водорослей произошли все наземные растения." },
+  { cat: "divisions", t: 17, q: "От одноклеточных к многоклеточным: примеры?",
+    a: "<ul><li>Одноклеточные — хламидомонада, хлорелла</li><li>Колониальные — вольвокс</li><li>Нитчатые — спирогира, улотрикс</li><li>Пластинчатые — ульва (морской салат)</li></ul>" },
+  { cat: "divisions", t: 18, q: "Мхи: что преобладает — спорофит или гаметофит?",
+    a: "<b>Преобладает гаметофит</b> (зелёное растение)! Уникально — у всех остальных высших споровых преобладает спорофит. Спорофит у мха — коробочка на ножке, паразит на гаметофите." },
+  { cat: "divisions", t: 18, q: "Чем сфагнум полезен и интересен?",
+    a: "<ul><li>Образует <b>торф</b></li><li>Впитывает воду в 20 раз больше своего веса</li><li>Содержит сфагнол — антисептик (заменитель ваты в войну)</li></ul>" },
+  { cat: "divisions", t: 19, q: "Плауны: древние или молодые? Чем знамениты?",
+    a: "<b>Древнейшие высшие споровые.</b> Гигантские плауны (лепидодендроны) в карбоне образовали каменный уголь. Современные плауны маленькие, ползучие." },
+  { cat: "divisions", t: 19, q: "Споры плауна — где применяются?",
+    a: "Споры (ликоподий) <b>гидрофобны</b>, не тонут в воде. Используют как детскую присыпку, для литья металлов, в пиротехнике (яркая вспышка)." },
+  { cat: "divisions", t: 20, q: "Главные отделы водорослей по пигментам?",
+    a: "<ul><li>Зелёные (хлорофилл) — у поверхности</li><li>Бурые (фукоксантин) — глубже</li><li>Красные (фикоэритрин) — самые глубоководные</li><li>Диатомовые — с кремнезёмным панцирем</li></ul>" },
+  { cat: "divisions", t: 20, q: "Почему красные водоросли живут глубже всех?",
+    a: "<b>Красные пигменты</b> ловят те волны света (синие/зелёные), которые проникают на глубину. Хлорофилл сам бы не работал так глубоко." },
+
+  // ===== Понятие о виде / классы =====
+  { cat: "terms", t: 1, q: "Тахтаджян: 3 примера примитивных признаков покрытосеменных?",
+    a: "<ul><li>Дерево, не трава</li><li>Цветки одиночные, крупные</li><li>Много тычинок и пестиков, спиральное расположение</li><li>Простой околоцветник, опыление жуками</li></ul>" },
+  { cat: "terms", t: 1, q: "Тахтаджян: 3 примера продвинутых признаков?",
+    a: "<ul><li>Травы</li><li>Соцветия из мелких цветков</li><li>Число частей фиксировано, круговое расположение</li><li>Опыление ветром или специализированными насекомыми</li></ul>" },
+  { cat: "terms", t: 9, q: "Что такое вид? Сколько критериев?",
+    a: "<b>Вид</b> — группа особей, похожих, свободно скрещивающихся, дающих плодовитое потомство, занимающих общий ареал.<br>Критериев <b>7</b>: морфологический, физиологический, биохимический, генетический, экологический, географический, репродуктивный." },
+  { cat: "terms", t: 9, q: "Бинарная номенклатура — что это? Кто придумал?",
+    a: "<b>К. Линней</b>. Название вида = 2 латинских слова: род + видовой эпитет.<br>Пример: <i>Pisum sativum</i> — горох посевной." },
+  { cat: "terms", t: 9, q: "Иерархия систематики (от большего к меньшему)?",
+    a: "Царство → Отдел → Класс → Порядок → Семейство → Род → Вид" },
+  { cat: "terms", t: 22, q: "Однодольные vs двудольные: 5 отличий?",
+    a: "<table style='border-collapse:collapse;font-size:13px;'><tr><td><b>Однодольные</b></td><td><b>Двудольные</b></td></tr><tr><td>1 семядоля</td><td>2 семядоли</td></tr><tr><td>Мочковатый корень</td><td>Стержневой</td></tr><tr><td>Параллельное жилкование</td><td>Сетчатое</td></tr><tr><td>Нет камбия</td><td>Есть камбий</td></tr><tr><td>Цветок 3-членный</td><td>4- или 5-членный</td></tr></table>" },
+  { cat: "terms", t: 22, q: "Какие семейства относятся к однодольным?",
+    a: "Злаки (мятликовые), Лилейные, Осоковые, Орхидные, Пальмы." },
+  { cat: "terms", t: 22, q: "Какие семейства относятся к двудольным?",
+    a: "Розовые, Бобовые, Капустные, Астровые, Паслёновые, Лютиковые, Сельдерейные." },
+
+  // ===== Базовые термины (глоссарий) =====
+  { cat: "terms", t: 0, q: "Что такое спорофит и гаметофит?",
+    a: "<b>Спорофит</b> — поколение, образующее споры (диплоид, 2n).<br><b>Гаметофит</b> — поколение, образующее гаметы (гаплоид, n)." },
+  { cat: "terms", t: 0, q: "Прокариоты vs эукариоты?",
+    a: "<b>Прокариоты</b> — без ядра (бактерии, цианобактерии).<br><b>Эукариоты</b> — с ядром (растения, грибы, животные)." },
+  { cat: "terms", t: 0, q: "Что такое симбиоз? Примеры в ботанике?",
+    a: "<b>Симбиоз</b> — взаимовыгодное сожительство двух организмов.<br>Примеры: лишайник (гриб + водоросль), микориза (гриб + дерево), клубеньковые бактерии на бобовых." },
+  { cat: "terms", t: 0, q: "Автотроф vs гетеротроф?",
+    a: "<b>Автотроф</b> — сам делает еду из неорганики (растения, фотосинтез).<br><b>Гетеротроф</b> — питается готовой органикой (грибы, животные)." },
+  { cat: "terms", t: 0, q: "Что такое архегоний и антеридий?",
+    a: "<b>Архегоний</b> — женский орган (производит яйцеклетку), у мхов, папоротников.<br><b>Антеридий</b> — мужской (производит сперматозоиды). Оба — у гаметофита." },
+  { cat: "terms", t: 0, q: "Что такое слоевище (таллом)?",
+    a: "Тело <b>без органов</b> (без корней/стеблей/листьев). У водорослей и лишайников. У высших растений уже есть органы." },
+  { cat: "terms", t: 0, q: "Эндосперм — что и зачем?",
+    a: "<b>Питательная ткань в семени</b>. У покрытосеменных триплоидный (3n), образуется при двойном оплодотворении. Кормит зародыш при прорастании." },
+  { cat: "terms", t: 0, q: "Камбий — что делает?",
+    a: "<b>Образовательная ткань</b>, дающая утолщение стебля и корня. Есть у двудольных и голосеменных. У однодольных нет — поэтому стебель не толстеет." },
+  { cat: "terms", t: 0, q: "Простой и двойной околоцветник?",
+    a: "<b>Простой</b> — все листочки одинаковые (тюльпан, ландыш).<br><b>Двойной</b> — есть отдельно чашечка и венчик (роза, гвоздика)." },
+  { cat: "terms", t: 0, q: "Что такое заросток?",
+    a: "<b>Гаметофит папоротника</b> — маленькая зелёная пластинка-сердечко, живёт отдельно от взрослого растения. На нём антеридии и архегонии." },
+];
+
+let state = { cards: [...CARDS], idx: 0, flipped: false };
+
+const card = document.getElementById('card');
+const qEl = document.getElementById('question');
+const aEl = document.getElementById('answer');
+const bf = document.getElementById('badge-front');
+const bb = document.getElementById('badge-back');
+const progress = document.getElementById('progress');
+
+function render() {
+  const c = state.cards[state.idx];
+  qEl.textContent = c.q;
+  aEl.innerHTML = c.a;
+  const label = c.t === 0 ? 'Термин' : 'Билет ' + c.t;
+  bf.textContent = label;
+  bb.textContent = label;
+  progress.textContent = (state.idx + 1) + ' / ' + state.cards.length;
+  state.flipped = false;
+  card.classList.remove('flipped');
+}
+
+function flip() { state.flipped = !state.flipped; card.classList.toggle('flipped'); }
+function next() { state.idx = (state.idx + 1) % state.cards.length; render(); }
+function prev() { state.idx = (state.idx - 1 + state.cards.length) % state.cards.length; render(); }
+function reset() { state.idx = 0; render(); }
+function shuffle() {
+  for (let i = state.cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
+  }
+  state.idx = 0; render();
+}
+
+function applyFilter() {
+  const mode = document.getElementById('mode').value;
+  const order = document.getElementById('order').value;
+  state.cards = mode === 'all' ? [...CARDS] : CARDS.filter(c => c.cat === mode);
+  if (order === 'shuffle') shuffle(); else { state.idx = 0; render(); }
+}
+
+card.addEventListener('click', flip);
+document.getElementById('next').addEventListener('click', e => { e.stopPropagation(); next(); });
+document.getElementById('prev').addEventListener('click', e => { e.stopPropagation(); prev(); });
+document.getElementById('reset').addEventListener('click', reset);
+document.getElementById('shuffle-btn').addEventListener('click', shuffle);
+document.getElementById('mode').addEventListener('change', applyFilter);
+document.getElementById('order').addEventListener('change', applyFilter);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') next();
+  else if (e.key === 'ArrowLeft') prev();
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+});
+
+render();
+</script>
+
+</body>
+</html>
